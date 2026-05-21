@@ -1,6 +1,8 @@
 import datetime as dt
-from decimal import Decimal
 
+"""Импортируем модуль datetime."""
+
+from decimal import Decimal
 
 DATE_FORMAT = "%Y-%m-%d"
 
@@ -8,6 +10,7 @@ goods = {}
 
 
 def add(items, title, amount, expiration_date=None):
+    """Добавляет продукт в холодильник."""
     if title not in items:
         items[title] = []
 
@@ -16,18 +19,16 @@ def add(items, title, amount, expiration_date=None):
             expiration_date,
             DATE_FORMAT,
         ).date()
-
     items[title].append(
         {
             "amount": Decimal(amount),
-            "expiration_date": expiration_date,
-        }
-    )
+            "expiration_date": expiration_date})
+
 
 
 def add_by_note(items, note):
+    """Выполняет проверку срока годности."""
     parts = note.split()
-
     try:
         dt.datetime.strptime(parts[-1], DATE_FORMAT)
         expiration_date = parts[-1]
@@ -42,6 +43,7 @@ def add_by_note(items, note):
 
 
 def find(items, needle):
+    """Перебор ключей без учета регистра."""
     result = []
 
     for title in items:
@@ -52,6 +54,7 @@ def find(items, needle):
 
 
 def get_amount(items, needle):
+    """Выполняет сумму товаров в холодильнике."""
     product_amount = Decimal("0")
 
     for title in find(items, needle):
@@ -62,6 +65,7 @@ def get_amount(items, needle):
 
 
 def get_expired(items, in_advance_days=0):
+    """Контроль срока годности."""
     result = []
     today = dt.date.today()
     check_date = today + dt.timedelta(days=in_advance_days)
